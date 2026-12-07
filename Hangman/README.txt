@@ -1,3 +1,3 @@
-Play the game of hangman!
+Play the game of hangman! (2 player game)
 
-There’s a bug here that allows you to win by entering the same letter that’s in the hidden word
+Bug is fixed! Now, game doesnt have any bugs (i didnt find them)
