@@ -9,41 +9,52 @@ ask = input("").lower()
 def Hangman():
     print("Загадывай слово!")
 
-    secret_word = input("Твое слово: ").lower() 
-    secret_word_lenght = len(secret_word)
+    word = input("").lower().strip()
+    if word == "" or word == " ":
+        print("Слово не может быть пустым")
+        input()
+        return
+
+    secret_word = list(word)
+    asked = []
+    guessed = []
+
     tries = random.randint(6, 10)
-    true_tries = 0
 
     print("Слово загадано!")
 
     while True:
-        print("Количество попыток:", tries)
-        isit = input("Твоя догадка: ").lower()
+        guess = input("Твоя догадка: ").strip().lower()
 
-        word_lenght = len(isit)
-
-        if word_lenght != 1:
-            print("Можно проверить только одну букву!")
+        if len(guess) != 1 or not guess.isalpha():
+            print("Проверить можно только одну букву!")
+            print()
             continue
 
-        if isit in secret_word:
+        if guess in asked or guess in guessed:
+            print("Эта буква уже проверена!")
+            print()
+            continue
+
+        if guess in secret_word:
+            guessed.append(guess)
             print("Эта буква есть в загаданном слове!")
-            print("")
-            true_tries += 1
-
-            if true_tries == secret_word_lenght:
-                print("Победа! Вот загаданное слово:", secret_word)
-                input("")
-                sys.exit()
-            
-        if isit not in secret_word:
-            print("Этой буквы нет в загаданном слове")
+            print()
+        else:
+            asked.append(guess)
             tries -= 1
+            print("Этой буквы нет в загаданном слове")
+            input()
 
-            if tries <= 0:
-                print("Попытки закончились, загаданным словом было:", secret_word)
-                input()
-                sys.exit()
+        if set(secret_word) == set(guessed):
+            print("Победа! Загаданным словом было:", word)
+            input()
+            sys.exit()
+
+        if tries <= 0:
+            print("Проигрыш! Загаданным словом было:", word)
+            input()
+            sys.exit()
 
 if ask == "да" or ask == "ага" or ask == "конечно" or ask == "знаю" or ask == "да, знаю" or ask == "да знаю":
     Hangman()
@@ -51,7 +62,7 @@ if ask == "да" or ask == "ага" or ask == "конечно" or ask == "зна
 elif ask == "нет" or ask == "не" or ask == "не знаю" or ask == "нет, не знаю" or ask == "нет конечно" or ask == "нет не знаю":
 
     print("Хорошо, тогда вот правила:")
-    print("Виселица — это классическая словесная игра на бумаге (или в онлайн-формате) для двух и более игроков, где нужно угадать загаданное слово по буквам")
+    print("Виселица — это классическая словесная игра на бeмаге (или в онлайн-формате) для двух и более игроков, где нужно угадать загаданное слово по буквам")
     print("Понятно?")
 
     ask_pon = input("").lower()
